@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої завдання</title>
+</head>
+<body>
+
+    <p>
+    Привіт, {{ user.username }}!
+    <form method="post" action="{% url 'logout' %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Вийти</button>
+    </form>
+</p>
+
+    <h1>Мої завдання</h1>
+
+    <a href="{% url 'task_create' %}">+ Нове завдання</a>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task.title }}
+                {% if task.is_done %}✅{% endif %}
+                {% if task.due_date %}
+                    <small>до {{ task.due_date }}</small>
+                {% endif %}
+                {% for tag in task.tags.all %}
+                    <small>#{{ tag.name }}</small>
+                {% endfor %}
+                <a href="{% url 'task_update' task.pk %}">Редагувати</a>
+                <a href="{% url 'task_delete' task.pk %}">Видалити</a>
+            </li>
+        {% empty %}
+            <li>Завдань поки немає</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
